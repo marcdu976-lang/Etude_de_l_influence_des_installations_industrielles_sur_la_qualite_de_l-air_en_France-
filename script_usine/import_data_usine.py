@@ -21,7 +21,6 @@ if not ZIP_LOCAL.exists():
 else:
     print(f"Archive déjà présente : {ZIP_LOCAL}")
 
-# 2. Extraction (une seule fois) : les CSV sont mis à plat dans DOSSIER
 if not any(DOSSIER.glob("*.csv")):
     with zipfile.ZipFile(ZIP_LOCAL) as zf:
         for membre in zf.infolist():
