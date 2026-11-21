@@ -1,5 +1,7 @@
-import pandas as pd
+from pathlib import Path
+
 import numpy as np
+import pandas as pd
 from sklearn.neighbors import BallTree
 
 # ==========================================
@@ -43,7 +45,7 @@ print("\nNombre de stations-années :", len(stations))
 
 industries = irep[
     (irep["milieu"] == "Eau (direct)")
-    & (irep["position_france"] == True)
+    & (irep["position_france"].eq(True))
     & (irep["identifiant"].notna())
 ].copy()
 
@@ -174,7 +176,6 @@ print(exposition_eau.head(10).to_string(index=False))
 # 6. FUSION AVEC LA QUALITE DE L'EAU
 # ==========================================
 
-from pathlib import Path
 
 assert not exposition_eau.duplicated(
     subset=["code_station", "annee"]

@@ -1,9 +1,10 @@
 
-import requests
-import pandas as pd
-from pathlib import Path
-from datetime import timedelta
 import time
+from datetime import timedelta
+from pathlib import Path
+
+import pandas as pd
+import requests
 
 URL = "https://hubeau.eaufrance.fr/api/v2/qualite_rivieres/analyse_pc"
 
@@ -16,7 +17,7 @@ POLLUANTS = {
     "orthophosphates": "1433"
 }
 
-ANNEES = range(2018, 2025)
+ANNEES = range(2015, 2025)
 
 COLONNES = [
     "code_analyse",
