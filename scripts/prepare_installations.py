@@ -1,10 +1,10 @@
 
-import pandas as pd
 import numpy as np
+import pandas as pd
 from pyproj import Transformer
 
 ENTREE = "data/raw/installations_industrielles/installations_industrielles_france.csv"
-SORTIE = "data/processed/installations_industrielles_clean.csv"
+SORTIE = "data/processed/installations_industrielles_validees.csv"
 
 # 1. Lecture
 df = pd.read_csv(
@@ -71,6 +71,12 @@ valides = (
 print("Coordonnées invalides :", (~valides).sum())
 
 df = df.loc[valides].copy()
+# Retirer les coordonnées manifestement aberrantes
+coordonnees_aberrantes = df["latitude"] < -60
+
+print("Coordonnées aberrantes :", coordonnees_aberrantes.sum())
+
+df = df.loc[~coordonnees_aberrantes].copy()
 
 # 7. Supprimer les doublons d'identifiants
 df = df.drop_duplicates(subset="code_aiot")
