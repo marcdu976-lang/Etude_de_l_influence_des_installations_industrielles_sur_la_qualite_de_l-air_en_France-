@@ -218,3 +218,28 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Donnees brutes locales
+/data/raw/
+
+# Donnees traitees non publiees par defaut
+/data/processed/*.csv
+
+# Bases finales partagees sur GitHub
+!/data/processed/base_air_irep_icpe_2015_2024.csv
+!/data/processed/base_eau_irep_icpe_2015_2024.csv
+
+# Scripts temporaires de verification
+/scripts/verifier_*.py
+
+# Fichiers temporaires
+*.tmp
+*.bak
+.DS_Store
+
+# Anciens scripts de preparation
+/scripts/prepare_air.py
+/scripts/prepare_eau.py
+/scripts/prepare_population.py
+/scripts/download_eau_2015_2017.py

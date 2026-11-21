@@ -1,5 +1,8 @@
-import pandas as pd
+from pathlib import Path
+
 import numpy as np
+import pandas as pd
+from sklearn.neighbors import BallTree
 
 # ==========================================
 # 1. CHARGEMENT DES DONNEES
@@ -43,7 +46,7 @@ print("\nNombre de stations-années :", len(stations))
 # Conserver uniquement les émissions dans l'air
 industries = irep[
     (irep["milieu"] == "Air")
-    & (irep["position_france"] == True)
+    & (irep["position_france"].eq(True))
     & (irep["identifiant"].notna())
 ].copy()
 
@@ -75,7 +78,6 @@ print(industries.groupby("annee").size())
 # 4. CALCUL DE L'EXPOSITION INDUSTRIELLE
 # ==========================================
 
-from sklearn.neighbors import BallTree
 
 RAYON_TERRE_KM = 6371.0
 
@@ -175,7 +177,6 @@ print(exposition_air.head(10).to_string(index=False))
 # 5. FUSION AVEC LA QUALITE DE L'AIR
 # ==========================================
 
-from pathlib import Path
 
 # Vérifier l'unicité des stations-années
 assert not exposition_air.duplicated(

@@ -1,6 +1,7 @@
 
-import pandas as pd
 from pathlib import Path
+
+import pandas as pd
 
 # Fichiers
 ENTREE = Path("data/processed/qualite_air_annuelle_2015_2024.csv")
