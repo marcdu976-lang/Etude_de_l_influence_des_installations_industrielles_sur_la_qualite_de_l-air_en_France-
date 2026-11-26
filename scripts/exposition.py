@@ -28,16 +28,10 @@ def preparer_stations_irep(df, milieu):
 
     stations = df[colonnes].copy()
 
-    if milieu == "Air":
-        stations = stations.drop_duplicates()
-
-    elif milieu == "Eau (direct)":
-        stations = stations.drop_duplicates(
-            subset=["code_station", "annee"]
-        )
-
-    else:
+    if milieu != "Air":
         raise ValueError(f"Milieu non reconnu : {milieu}")
+
+    stations = stations.drop_duplicates()
 
     stations = stations.dropna(
         subset=["latitude", "longitude"]
@@ -177,15 +171,10 @@ def calculer_exposition_irep(
     rayons=RAYONS_KM
 ):
     """Calcule les indicateurs IREP pour chaque station-année."""
-    prefixes = {
-        "Air": "nb_industries",
-        "Eau (direct)": "nb_irep_eau"
-    }
-
-    if milieu not in prefixes:
+    if milieu != "Air":
         raise ValueError(f"Milieu non reconnu : {milieu}")
 
-    prefixe = prefixes[milieu]
+    prefixe = "nb_industries"
 
     stations = preparer_stations_irep(df, milieu)
 
@@ -314,11 +303,7 @@ def ajouter_exposition_irep(
         rayons
     )
 
-    prefixe = (
-        "nb_industries"
-        if milieu == "Air"
-        else "nb_irep_eau"
-    )
+    prefixe = "nb_industries"
 
     return fusionner_exposition(
         df,

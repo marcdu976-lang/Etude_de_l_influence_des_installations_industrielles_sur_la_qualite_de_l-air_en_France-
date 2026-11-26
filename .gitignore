@@ -220,26 +220,35 @@ __marimo__/
 .streamlit/secrets.toml
 
 
-# Donnees brutes locales
-/data/raw/
+# Données brutes locales
+/data/raw/*
 
-# Donnees traitees non publiees par defaut
+# Données brutes nécessaires au projet
+!/data/raw/air/
+/data/raw/air/*
+!/data/raw/air/air_2015_2024.csv
+
+!/data/raw/installations_industrielles/
+/data/raw/installations_industrielles/*
+!/data/raw/installations_industrielles/installations_industrielles_france.csv
+
+!/data/raw/population/
+/data/raw/population/*
+!/data/raw/population/geo-pop-communes.csv
+
+# Données traitées non publiées par défaut
 /data/processed/*.csv
 
-# Bases finales partagees sur GitHub
+# Bases nécessaires et résultats finaux
+!/data/processed/stations_air_communes.csv
 !/data/processed/base_air_irep_icpe_2015_2024.csv
-!/data/processed/base_eau_irep_icpe_2015_2024.csv
+!/data/processed/base_air_population_2015_2024.csv
 
-# Scripts temporaires de verification
+# Scripts temporaires de vérification
 /scripts/verifier_*.py
 
 # Fichiers temporaires
 *.tmp
 *.bak
+*.part
 .DS_Store
-
-# Anciens scripts de preparation
-/scripts/prepare_air.py
-/scripts/prepare_eau.py
-/scripts/prepare_population.py
-/scripts/download_eau_2015_2017.py
