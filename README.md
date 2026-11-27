@@ -113,8 +113,8 @@ Le projet a été développé sur SSP Cloud, dans un environnement VS Code utili
 ### 1. Cloner le dépôt
 
 ```bash
-git clone https://github.com/marcdu976-lang/python_pour_la_data_science.git
-cd python_pour_la_data_science
+git clone https://github.com/marcdu976-lang/Etude_de_l_influence_des_installations_industrielles_sur_la_qualite_de_l-air_en_France-.git
+cd Etude_de_l_influence_des_installations_industrielles_sur_la_qualite_de_l-air_en_France-
 ```
 
 ### 2. Créer un environnement virtuel
