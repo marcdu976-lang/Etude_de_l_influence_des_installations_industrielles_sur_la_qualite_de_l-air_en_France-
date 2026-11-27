@@ -22,15 +22,18 @@ Le projet repose sur le croisement de quatre sources de données publiques.
 
 | Source | Description |
 |---|---|
-| [Geod'Air](https://www.geodair.fr/) | Concentrations annuelles de polluants atmosphériques mesurées par les stations de surveillance. |
-| [IREP – Géorisques](https://www.georisques.gouv.fr/donnees/bases-de-donnees/installations-industrielles-rejetant-des-polluants) | Déclarations annuelles d'émissions polluantes et localisation des établissements déclarants. |
-| [ICPE – Géorisques](https://www.georisques.gouv.fr/) | Localisation et caractéristiques des installations industrielles. |
-| [ADEME – Données ouvertes](https://data.ademe.fr/) | Données de population communale utilisées pour construire les indicateurs démographiques. |
+| [Geod'Air](https://www.geodair.fr/) | Concentrations annuelles de polluants atmosphériques mesurées par les stations de surveillance et produites par les AASQA. |
+| [IREP – Géorisques](https://www.georisques.gouv.fr/donnees/bases-de-donnees/installations-industrielles-rejetant-des-polluants) | Déclarations annuelles d'émissions polluantes et localisation des établissements déclarants. Licence Ouverte 2.0. |
+| [ICPE – Géorisques](https://www.georisques.gouv.fr/donnees/bases-de-donnees/installations-industrielles) | Localisation et caractéristiques des installations industrielles. Licence Ouverte 2.0, sauf mention contraire. |
+| [ADEME – SINOE®-Déchets](https://data.sinoe-dechets.ademe.fr/datasets/geo-pop-communes) | Données de population communale issues de l'INSEE et de l'ADEME. Licence Ouverte 2.0. |
+
+Les organismes producteurs des données atmosphériques sont : Air Breizh, Air Pays de la Loire, Airparif, Atmo Auvergne-Rhône-Alpes, Atmo Bourgogne-Franche-Comté, Atmo Grand Est, Atmo Guyane, Atmo Hauts-de-France, Atmo Normandie, Atmo Nouvelle-Aquitaine, Atmo Occitanie, Atmo Réunion, AtmoSud, Gwad'Air, Hawa Mayotte, Lig'Air, Madininair et Qualitair Corse.
 
 Deux ressources complémentaires sont utilisées :
 
 - [API Géo](https://geo.api.gouv.fr/) pour le rattachement géographique des stations aux communes.
 - [France GeoJSON](https://github.com/gregoiredavid/france-geojson) pour la représentation cartographique des régions françaises.
+
 
 ## Méthodologie
 
